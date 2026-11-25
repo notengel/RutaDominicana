@@ -1,2 +1,4 @@
+import 'package:flutter/foundation.dart';
 // Lógica de exploración, filtros y búsqueda
-class HomeViewModel {}
+
+class HomeViewModel extends ChangeNotifier{}

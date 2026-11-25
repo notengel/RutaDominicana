@@ -1,2 +1,3 @@
+import 'package:flutter/foundation.dart';
 // Control de marcadores, cámara y geolocalización
-class MapViewModel {}
+class MapViewModel extends ChangeNotifier {}

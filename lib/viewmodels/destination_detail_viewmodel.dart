@@ -1,2 +1,3 @@
-// Control de galería y estado de favoritos
-class DestinationDetailViewModel {}
+import 'package:flutter/foundation.dart';
+
+class DestinationDetailViewModel extends ChangeNotifier {}
