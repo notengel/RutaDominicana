@@ -45,8 +45,10 @@ flutter build apk --release
 El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`.
  
 ## Base de datos
- 
-El script de respaldo está en `database/init_database.sql`.
+
+La persistencia local usa SQLite (`sqflite`) con tres tablas: `destinations`, `reviews` y `trip_lists`. `LocalStorageService` expone el CRUD para los ViewModels e inicializa el catálogo con 12 destinos reales de República Dominicana definidos en `lib/services/seed_data.dart`.
+
+El script de respaldo está en `database/init_database.sql` y coincide con esos datos iniciales; su uso se explica en `database/README.md`.
  
 ## Equipo
  
