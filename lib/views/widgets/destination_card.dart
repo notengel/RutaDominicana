@@ -33,7 +33,7 @@ class DestinationCard extends StatelessWidget {
                   width: 64,
                   height: 64,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const SizedBox(
+                  errorBuilder: (_, _, _) => const SizedBox(
                     width: 64,
                     height: 64,
                     child: Icon(Icons.broken_image_outlined),

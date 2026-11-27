@@ -22,7 +22,7 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       context.read<DestinationDetailViewModel>().load(widget.destinationId);
       context.read<ReviewViewModel>().load(widget.destinationId);
     });
@@ -51,7 +51,7 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
                         height: 200,
                         width: double.infinity,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (_, _, _) => Container(
                           height: 200,
                           color: Colors.grey.shade300,
                           child: const Icon(Icons.broken_image_outlined, size: 48),
@@ -80,7 +80,7 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
                   FilledButton.tonalIcon(
                     onPressed: () async {
                       await detail.toggleFavorite();
-                      if (!mounted) return;
+                      if (!context.mounted) return;
                       await context.read<HomeViewModel>().load();
                     },
                     icon: Icon(
@@ -127,7 +127,7 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
                   AddReviewScreen(destinationId: widget.destinationId),
             ),
           );
-          if (added == true && mounted) {
+          if (added == true && context.mounted) {
             await context.read<ReviewViewModel>().load(widget.destinationId);
           }
         },

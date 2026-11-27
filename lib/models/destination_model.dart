@@ -16,24 +16,19 @@ class Destination {
   final bool isFavorite;
 
   Destination({
-    required String id,
-    required String title,
-    required String description,
-    required String category,
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.category,
     List<String> imageUrls = const <String>[],
     required double latitude,
     required double longitude,
     double rating = 0,
-    bool isFavorite = false,
-  })  : id = id,
-        title = title,
-        description = description,
-        category = category,
-        imageUrls = List<String>.unmodifiable(imageUrls),
+    this.isFavorite = false,
+  })  : imageUrls = List<String>.unmodifiable(imageUrls),
         latitude = _validateLatitude(latitude),
         longitude = _validateLongitude(longitude),
-        rating = _validateRating(rating),
-        isFavorite = isFavorite;
+        rating = _validateRating(rating);
 
   static double _validateLatitude(double value) {
     if (value < -90 || value > 90) {

@@ -66,7 +66,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: tripDestinations.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final destination = tripDestinations[index];
                 return ActionChip(
@@ -84,7 +84,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   itemCount: viewModel.favorites.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
                     final destination = viewModel.favorites[index];
                     final added = viewModel.isInTripList(destination.id);

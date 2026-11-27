@@ -9,18 +9,13 @@ class Review {
   final DateTime date;
 
   Review({
-    required String id,
-    required String destinationId,
-    required String userName,
-    required String comment,
+    required this.id,
+    required this.destinationId,
+    required this.userName,
+    required this.comment,
     required int rating,
-    required DateTime date,
-  })  : id = id,
-        destinationId = destinationId,
-        userName = userName,
-        comment = comment,
-        rating = _validateRating(rating),
-        date = date;
+    required this.date,
+  }) : rating = _validateRating(rating);
 
   static int _validateRating(int value) {
     if (value < 1 || value > 5) {

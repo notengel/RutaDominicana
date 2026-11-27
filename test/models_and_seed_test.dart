@@ -116,9 +116,12 @@ void main() {
       for (final destination in SeedData.destinations) {
         expect(destination.id, isNotEmpty);
         expect(AppConstants.categories, contains(destination.category));
-        expect(destination.latitude, inRange(-90, 90));
-        expect(destination.longitude, inRange(-180, 180));
-        expect(destination.rating, inRange(0, 5));
+        expect(destination.latitude >= -90 && destination.latitude <= 90, isTrue);
+        expect(
+          destination.longitude >= -180 && destination.longitude <= 180,
+          isTrue,
+        );
+        expect(destination.rating >= 0 && destination.rating <= 5, isTrue);
         expect(destination.imageUrls, isNotEmpty);
       }
     });

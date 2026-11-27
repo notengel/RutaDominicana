@@ -31,10 +31,7 @@ class LocalStorageService {
       dbPath,
       version: AppConstants.databaseVersion,
       onCreate: _createTables,
-      onUpgrade: (db, oldVersion, newVersion) async {
-        await _dropTables(db);
-        await _createTables(db, newVersion);
-      },
+      onUpgrade: _migrate,
       onOpen: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
@@ -102,10 +99,26 @@ class LocalStorageService {
     ''');
   }
 
-  Future<void> _dropTables(Database db) async {
-    await db.execute('DROP TABLE IF EXISTS ${AppConstants.tableReviews}');
-    await db.execute('DROP TABLE IF EXISTS ${AppConstants.tableTripLists}');
-    await db.execute('DROP TABLE IF EXISTS ${AppConstants.tableDestinations}');
+  /// Aplica las migraciones de forma incremental y sin perder datos.
+  ///
+  /// Cada bloque se ejecuta solo al cruzar la versión indicada; al aumentar
+  /// [AppConstants.databaseVersion] se agrega aquí el `ALTER TABLE` (o la
+  /// copia a una tabla temporal) correspondiente. [_createTables] usa
+  /// `CREATE TABLE IF NOT EXISTS`, por lo que conserva las filas existentes:
+  /// reseñas, favoritos y listas del usuario sobreviven a la actualización.
+  Future<void> _migrate(Database db, int oldVersion, int newVersion) async {
+    // Se ejecuta un paso por cada versión cruzada, en orden y una sola vez.
+    for (var version = oldVersion + 1; version <= newVersion; version++) {
+      switch (version) {
+        // Al subir databaseVersion, agregar un caso con el cambio de esquema:
+        // case 2:
+        //   await db.execute('ALTER TABLE ... ADD COLUMN ...');
+        //   break;
+        default:
+          break;
+      }
+    }
+    await _createTables(db, newVersion);
   }
 
   // ---------------------------------------------------------------------------
