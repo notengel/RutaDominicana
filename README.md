@@ -54,10 +54,10 @@ El script de respaldo está en `database/init_database.sql` y coincide con esos 
  
 | Integrante | Matrícula | Responsabilidad |
 |---|---|---|
-| Mariely Florian | | Arquitectura, ViewModels y vistas principales |
-| Victor Contreras | | Modelos y base de datos local |
-| Engel Acosta | | Mapa y geolocalización |
-| Rosmely Gomez | | UI/UX, tema oscuro, listas y documentación |
+| Mariely Florian | 2025-1184| Arquitectura, ViewModels y vistas principales |
+| Victor Contreras | 2025-1135| Modelos y base de datos local |
+| Engel Acosta | 2025-0037| Mapa y geolocalización |
+| Rosmely Gomez | 2025-0062| UI/UX, tema oscuro, listas y documentación |
  
 Proyecto final · ITLA
  
