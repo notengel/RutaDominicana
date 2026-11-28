@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../viewmodels/favorites_viewmodel.dart';
+import '../../viewmodels/map_viewmodel.dart';
 import '../favorites/favorites_screen.dart';
 import '../home/home_screen.dart';
+import '../map/map_screen.dart';
 import '../settings/settings_screen.dart';
 
 /// Contenedor principal con BottomNavigationBar.
@@ -19,12 +21,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   static const List<Widget> _pages = <Widget>[
     HomeScreen(),
+    MapScreen(),
     FavoritesScreen(),
     SettingsScreen(),
   ];
 
   static const List<String> _titles = <String>[
     'Explorar',
+    'Mapa',
     'Mis viajes',
     'Ajustes',
   ];
@@ -38,6 +42,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
           if (index == 1) {
+            context.read<MapViewModel>().load();
+          } else if (index == 2) {
             context.read<FavoritesViewModel>().load();
           }
           setState(() => _selectedIndex = index);
@@ -47,6 +53,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
             label: 'Explorar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: 'Mapa',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_border),
