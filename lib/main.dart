@@ -10,6 +10,7 @@ import 'viewmodels/home_viewmodel.dart';
 import 'viewmodels/review_viewmodel.dart';
 import 'viewmodels/theme_viewmodel.dart';
 import 'views/navigation/main_navigation_screen.dart';
+import 'viewmodels/map_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,8 +47,10 @@ class RutaDominicanaApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => HomeViewModel(storage)..load()),
         ChangeNotifierProvider(create: (_) => FavoritesViewModel(storage)..load()),
         ChangeNotifierProvider(create: (_) => ReviewViewModel(storage)),
+        ChangeNotifierProvider(create: (_) => MapViewModel(storage)..load()),
         ChangeNotifierProvider(
           create: (_) => DestinationDetailViewModel(storage),
+
         ),
       ],
       child: Consumer<ThemeViewModel>(
