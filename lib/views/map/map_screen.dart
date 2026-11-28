@@ -136,6 +136,7 @@ class _MapScreenState extends State<MapScreen> {
         final sheetPixelHeight = constraints.maxHeight * _sheetExtent;
 
         return Stack(
+          fit: StackFit.expand,
           children: [
             FlutterMap(
               mapController: _mapController,
@@ -147,7 +148,7 @@ class _MapScreenState extends State<MapScreen> {
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.example.ruta_dominicana',
+                  userAgentPackageName: 'ruta_dominicana',
                 ),
                 MarkerLayer(
                   markers: [
