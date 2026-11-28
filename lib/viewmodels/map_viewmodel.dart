@@ -2,13 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../models/destination_model.dart';
+import '../services/local_storage_service.dart';
 import '../services/location_service.dart';
 
 class MapViewModel extends ChangeNotifier {
   // El servicio es opcional para que main.dart pueda crearlo sin argumentos.
-  MapViewModel({LocationService? locationService})
+  MapViewModel(this._storage, {LocationService? locationService})
     : _locationService = locationService ?? LocationService();
 
+  final LocalStorageService _storage;
   final LocationService _locationService;
 
   // Vista inicial del mapa: centro aproximado de República Dominicana.
@@ -47,9 +49,9 @@ class MapViewModel extends ChangeNotifier {
     );
   }
 
-  // Recibe el catálogo (lo carga quien maneje LocalStorageService).
-  void setDestinations(List<Destination> destinations) {
-    _destinations = destinations;
+  // cargar el catalogo
+  Future<void> load() async {
+    _destinations = await _storage.getAllDestinations();
     notifyListeners();
   }
 
@@ -71,7 +73,7 @@ class MapViewModel extends ChangeNotifier {
   }
 
   // Obtiene el GPS y devuelve el punto para que la pantalla mueva la cámara.
-Future<LatLng?> locateUser() async {
+  Future<LatLng?> locateUser() async {
     _isLocating = true;
     _errorMessage = null;
     notifyListeners();
@@ -89,4 +91,3 @@ Future<LatLng?> locateUser() async {
     return _userLocation;
   }
 }
-
