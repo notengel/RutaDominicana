@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -8,6 +7,8 @@ import '../../core/constants/app_constants.dart';
 import '../../models/destination_model.dart';
 import '../../viewmodels/map_viewmodel.dart';
 import '../detail/destination_detail_screen.dart';
+import '../widgets/destination_image.dart';
+import 'add_destination_screen.dart';
 
 /// Vista de mapa interactivo estilo Airbnb con marcadores tipo pill,
 /// hoja deslizable con el listado de lugares y sincronización bidireccional.
@@ -49,6 +50,17 @@ class _MapScreenState extends State<MapScreen> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(vm.errorMessage!)));
     }
+  }
+
+  Future<void> _addDestination() async {
+    final destination = await Navigator.of(context).push<Destination>(
+      MaterialPageRoute(builder: (_) => const AddDestinationScreen()),
+    );
+    if (!mounted || destination == null) return;
+    _mapController.move(
+      LatLng(destination.latitude, destination.longitude),
+      13,
+    );
   }
 
   void _animateSheetTo(double size) {
@@ -232,6 +244,17 @@ class _MapScreenState extends State<MapScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.my_location),
+              ),
+            ),
+            Positioned(
+              top: 112,
+              right: 12,
+              child: FloatingActionButton.extended(
+                heroTag: 'map_add_destination_fab',
+                tooltip: 'Agregar lugar',
+                onPressed: _addDestination,
+                icon: const Icon(Icons.add_location_alt_outlined),
+                label: const Text('Agregar lugar'),
               ),
             ),
 
@@ -571,7 +594,13 @@ class _SheetDestinationTile extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              _DestinationThumb(imageUrls: destination.imageUrls, size: 72),
+              DestinationImage(
+                location: destination.imageUrls.isEmpty
+                    ? ''
+                    : destination.imageUrls.first,
+                width: 72,
+                height: 72,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -652,7 +681,13 @@ class _FloatingPreviewCard extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              _DestinationThumb(imageUrls: destination.imageUrls, size: 84),
+              DestinationImage(
+                location: destination.imageUrls.isEmpty
+                    ? ''
+                    : destination.imageUrls.first,
+                width: 84,
+                height: 84,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -735,40 +770,6 @@ class _FloatingPreviewCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _DestinationThumb extends StatelessWidget {
-  const _DestinationThumb({required this.imageUrls, required this.size});
-
-  final List<String> imageUrls;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: imageUrls.isEmpty
-            ? Container(
-                color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                child: const Icon(Icons.landscape_outlined),
-              )
-            : CachedNetworkImage(
-                imageUrl: imageUrls.first,
-                fit: BoxFit.cover,
-                placeholder: (_, _) => Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                ),
-                errorWidget: (_, _, _) => Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: const Icon(Icons.broken_image_outlined),
-                ),
-              ),
       ),
     );
   }

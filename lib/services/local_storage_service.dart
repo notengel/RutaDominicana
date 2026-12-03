@@ -46,6 +46,42 @@ class LocalStorageService {
     if (seedDefaults) {
       await seedDestinationsIfEmpty(SeedData.destinations);
     }
+    await _refreshAllDestinationRatings();
+  }
+
+  Future<void> _refreshAllDestinationRatings() async {
+    final db = await database;
+    await db.execute('''
+      UPDATE ${AppConstants.tableDestinations}
+      SET rating = (
+        SELECT AVG(rating)
+        FROM ${AppConstants.tableReviews}
+        WHERE destination_id = ${AppConstants.tableDestinations}.id
+      )
+      WHERE EXISTS (
+        SELECT 1
+        FROM ${AppConstants.tableReviews}
+        WHERE destination_id = ${AppConstants.tableDestinations}.id
+      )
+    ''');
+  }
+
+  Future<void> _refreshDestinationRating(
+    DatabaseExecutor executor,
+    String destinationId,
+  ) async {
+    await executor.rawUpdate(
+      '''
+      UPDATE ${AppConstants.tableDestinations}
+      SET rating = (
+        SELECT AVG(rating)
+        FROM ${AppConstants.tableReviews}
+        WHERE destination_id = ?
+      )
+      WHERE id = ?
+      ''',
+      <Object?>[destinationId, destinationId],
+    );
   }
 
   Future<void> close() async {
@@ -225,7 +261,14 @@ class LocalStorageService {
 
   Future<int> insertReview(Review review) async {
     final db = await database;
-    return db.insert(AppConstants.tableReviews, Map<String, Object?>.from(review.toMap()));
+    return db.transaction((transaction) async {
+      final id = await transaction.insert(
+        AppConstants.tableReviews,
+        Map<String, Object?>.from(review.toMap()),
+      );
+      await _refreshDestinationRating(transaction, review.destinationId);
+      return id;
+    });
   }
 
   Future<List<Review>> getReviews(String destinationId) async {

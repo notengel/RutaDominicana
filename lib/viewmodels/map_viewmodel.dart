@@ -101,6 +101,16 @@ class MapViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> addDestination(Destination destination) async {
+    await _storage.insertDestination(destination);
+    _destinations = [..._destinations, destination]
+      ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    _selectedCategory = null;
+    _selectedDestination = destination;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   // Obtiene el GPS y devuelve el punto para que la pantalla mueva la cámara.
   Future<LatLng?> locateUser() async {
     _isLocating = true;

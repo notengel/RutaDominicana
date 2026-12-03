@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/destination_model.dart';
+import 'destination_image.dart';
 
 /// Tarjeta de destino con imagen, categoría, calificación y favorito.
 class DestinationCard extends StatelessWidget {
@@ -28,16 +29,10 @@ class DestinationCard extends StatelessWidget {
                   height: 64,
                   child: Icon(Icons.landscape),
                 )
-              : Image.network(
-                  destination.imageUrls.first,
+              : DestinationImage(
+                  location: destination.imageUrls.first,
                   width: 64,
                   height: 64,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const SizedBox(
-                    width: 64,
-                    height: 64,
-                    child: Icon(Icons.broken_image_outlined),
-                  ),
                 ),
         ),
         title: Text(destination.title),

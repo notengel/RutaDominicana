@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../viewmodels/destination_detail_viewmodel.dart';
+import '../../viewmodels/favorites_viewmodel.dart';
 import '../../viewmodels/home_viewmodel.dart';
+import '../../viewmodels/map_viewmodel.dart';
 import '../../viewmodels/review_viewmodel.dart';
 import '../review/add_review_screen.dart';
 import '../widgets/review_card.dart';
+import '../widgets/destination_image.dart';
 
 /// Información de un destino, favoritos y reseñas asociadas.
 class DestinationDetailScreen extends StatefulWidget {
@@ -46,16 +49,10 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
                   if (destination.imageUrls.isNotEmpty)
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        destination.imageUrls.first,
+                      child: DestinationImage(
+                        location: destination.imageUrls.first,
                         height: 200,
                         width: double.infinity,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => Container(
-                          height: 200,
-                          color: Colors.grey.shade300,
-                          child: const Icon(Icons.broken_image_outlined, size: 48),
-                        ),
                       ),
                     ),
                   const SizedBox(height: 16),
@@ -128,7 +125,14 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
             ),
           );
           if (added == true && context.mounted) {
-            await context.read<ReviewViewModel>().load(widget.destinationId);
+            await Future.wait<void>([
+              context
+                  .read<DestinationDetailViewModel>()
+                  .load(widget.destinationId),
+              context.read<HomeViewModel>().load(),
+              context.read<MapViewModel>().load(),
+              context.read<FavoritesViewModel>().load(),
+            ]);
           }
         },
         tooltip: 'Agregar reseña',
