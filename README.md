@@ -59,5 +59,5 @@ El script de respaldo está en `database/init_database.sql` y coincide con esos 
 | Engel Acosta | 2025-0037| Mapa y geolocalización |
 | Rosmely Gomez | 2025-0062| UI/UX, tema oscuro, listas y documentación |
  
-Proyecto final · ITLA
+Proyecto final Desarrollo de aplicaciones Moviles· ITLA
  
